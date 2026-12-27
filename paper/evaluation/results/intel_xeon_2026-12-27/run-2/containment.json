@@ -1,0 +1,93 @@
+{
+  "_meta": {
+    "generated_utc": "2026-12-27T08:15:19+00:00",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "script": "containment",
+    "system": "Linux"
+  },
+  "corpus": {
+    "fields_per_patient": 2,
+    "patients_per_tenant": 50,
+    "tenants": 2
+  },
+  "per_scheme": {
+    "AES-256-CBC + HMAC, one shared key": {
+      "cells_reencrypted": 200,
+      "corpus_cells": 200,
+      "max_ms": 4.818303999968521,
+      "median_ms": 4.03089200000295,
+      "min_ms": 3.620780999995077,
+      "opens_after": 0,
+      "per_cell_us": 20.15446000001475,
+      "readable_after": 200,
+      "repeats": 15,
+      "scheme": "AES-256-CBC + HMAC, one shared key",
+      "secrets_at_rest": "2, shared (cipher, MAC)"
+    },
+    "AES-256-GCM, key per tenant, context as AAD": {
+      "cells_reencrypted": 100,
+      "corpus_cells": 200,
+      "max_ms": 0.6804289999990942,
+      "median_ms": 0.5917050000334712,
+      "min_ms": 0.5542750000131491,
+      "opens_after": 0,
+      "per_cell_us": 5.9170500003347115,
+      "readable_after": 200,
+      "repeats": 15,
+      "scheme": "AES-256-GCM, key per tenant, context as AAD",
+      "secrets_at_rest": "1 per tenant"
+    },
+    "AES-256-GCM, key per tenant, no AAD": {
+      "cells_reencrypted": 100,
+      "corpus_cells": 200,
+      "max_ms": 0.5647090000024946,
+      "median_ms": 0.5425740000077894,
+      "min_ms": 0.5337270000040917,
+      "opens_after": 0,
+      "per_cell_us": 5.425740000077894,
+      "readable_after": 200,
+      "repeats": 15,
+      "scheme": "AES-256-GCM, key per tenant, no AAD",
+      "secrets_at_rest": "1 per tenant"
+    },
+    "CPDPM (this work)": {
+      "cells_reencrypted": 1,
+      "corpus_cells": 200,
+      "max_ms": 0.10543900003767703,
+      "median_ms": 0.0799729999698684,
+      "min_ms": 0.07007900001099188,
+      "opens_after": 0,
+      "per_cell_us": 79.9729999698684,
+      "readable_after": 200,
+      "repeats": 15,
+      "scheme": "CPDPM (this work)",
+      "secrets_at_rest": "1 per live master version"
+    }
+  },
+  "scale": {
+    "cells_per_tenant": 1000000,
+    "cells_total": 5000000,
+    "fields_per_patient": 10,
+    "patients_per_tenant": 100000,
+    "per_scheme": {
+      "AES-256-CBC + HMAC, one shared key": {
+        "cells_reencrypted": 5000000,
+        "seconds": 100.77230000007376
+      },
+      "AES-256-GCM, key per tenant, context as AAD": {
+        "cells_reencrypted": 1000000,
+        "seconds": 5.9170500003347115
+      },
+      "AES-256-GCM, key per tenant, no AAD": {
+        "cells_reencrypted": 1000000,
+        "seconds": 5.425740000077894
+      },
+      "CPDPM (this work)": {
+        "cells_reencrypted": 1,
+        "seconds": 7.99729999698684e-05
+      }
+    },
+    "tenants": 5
+  }
+}
