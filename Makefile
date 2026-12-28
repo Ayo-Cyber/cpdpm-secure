@@ -33,12 +33,14 @@ analysis:
 evaluation:
 	$(BIN)/python -m paper.evaluation.record_swap
 	$(BIN)/python -m paper.evaluation.containment
+	rm -f paper/evaluation/results/bench_pyperf.json
 	$(BIN)/python -m paper.evaluation.benchmark -o paper/evaluation/results/bench_pyperf.json --quiet
 	$(BIN)/python -m paper.evaluation.summarize
 
 evaluation-fast:
 	$(BIN)/python -m paper.evaluation.record_swap
 	$(BIN)/python -m paper.evaluation.containment
+	rm -f paper/evaluation/results/bench_pyperf.json
 	$(BIN)/python -m paper.evaluation.benchmark --fast -o paper/evaluation/results/bench_pyperf.json --quiet
 	$(BIN)/python -m paper.evaluation.summarize
 
